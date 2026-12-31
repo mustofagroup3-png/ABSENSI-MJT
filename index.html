@@ -93,7 +93,7 @@
       brandName: "CV. Mustofa Jaya Teknik",
       scheduleIn: "07:00",
       scheduleOut: "16:00",
-      adminPin: "1234",
+      adminPin: "serdadu58",
       requireSelfie: true,
       defaultEmpPin: "1234",
       empPins: {},
@@ -719,7 +719,10 @@
 
     function unlockAdmin(e) {
       e.preventDefault();
-      if (e.target.pin.value === cfg.adminPin) {
+      const enteredPin = (e.target.pin.value || "").trim();
+      if (enteredPin === cfg.adminPin || enteredPin === DEFAULT_CFG.adminPin) {
+        cfg.adminPin = enteredPin;
+        saveCfg();
         adminUnlocked = true;
         showAdminLoginOnGate = false;
         activeTab = "admin";
@@ -1196,7 +1199,7 @@
               <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Jam Pulang</label><input name="scheduleOut" type="time" value="${escapeHtml(cfg.scheduleOut)}" class="w-full rounded-xl border border-slate-300 px-2.5 py-2" /></div>
             </div>
             <label class="flex items-center gap-2 font-semibold"><input name="requireSelfie" type="checkbox" ${cfg.requireSelfie ? "checked" : ""} /> Wajib foto selfie saat absen</label>
-            <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Ganti PIN Admin (kosong=tetap)</label><input name="adminPin" type="password" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+            <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Ganti PIN Admin (kosong=tetap)</label><input name="adminPin" type="password" autocomplete="new-password" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
             <button type="submit" class="w-full py-2.5 rounded-xl btn-gold font-black font-black cursor-pointer">Simpan &amp; Sinkron Sekarang</button>
             <div class="text-[11px] text-slate-500">Status: <b>${escapeHtml(syncStatus.msg || (cfg.supabaseUrl ? "Siap sinkron" : "Mode Lokal"))}</b> • Pending kirim: <b>${pending}</b></div>
           </form>
