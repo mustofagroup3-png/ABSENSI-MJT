@@ -1,0 +1,25 @@
+{
+  "name": "Absensi Karyawan — CV. Mustofa Jaya Teknik",
+  "short_name": "Absensi MJT",
+  "description": "Absensi Workshop & Proyek / Dinas dengan selfie & GPS, sinkron otomatis ke Sistem MJT ERP",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f1219",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

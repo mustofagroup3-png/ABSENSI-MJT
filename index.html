@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Absensi Karyawan — CV. Mustofa Jaya Teknik</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#d4af37" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Absensi MJT" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0f1219;
+      background-image:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(212,175,55,0.18) 0%, rgba(15,18,25,0) 65%),
+        radial-gradient(ellipse 70% 45% at 90% 100%, rgba(203,213,225,0.10) 0%, rgba(15,18,25,0) 60%),
+        radial-gradient(ellipse 65% 40% at 8% 82%, rgba(197,155,39,0.10) 0%, rgba(15,18,25,0) 60%),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22144%22%20height%3D%22144%22%20viewBox%3D%220%200%20144%20144%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f3d882%22%20stop-opacity%3D%220.22%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23c9a23b%22%20stop-opacity%3D%220.14%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23e5e9f0%22%20stop-opacity%3D%220.14%22%2F%3E%3C%2FlinearGradient%3E%3Cg%20id%3D%22petal%22%3E%3Cpath%20d%3D%22M0%200%20C-11%20-10%20-12%20-30%200%20-42%20C12%20-30%2011%20-10%200%200%20Z%22%20fill%3D%22url%28%23g%29%22%20fill-opacity%3D%220.35%22%20stroke%3D%22%23d4af37%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M0%20-5%20C-6%20-13%20-6.5%20-26%200%20-34%20C6.5%20-26%206%20-13%200%20-5%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23e5c158%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%220.7%22%20stroke-dasharray%3D%221.5%202%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-16%22%20r%3D%221.1%22%20fill%3D%22%23f3d882%22%20fill-opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-23%22%20r%3D%221.1%22%20fill%3D%22%23f3d882%22%20fill-opacity%3D%220.30%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-30%22%20r%3D%220.9%22%20fill%3D%22%23cbd5e1%22%20fill-opacity%3D%220.28%22%2F%3E%3C%2Fg%3E%3Cg%20id%3D%22truntum%22%3E%3Cpath%20d%3D%22M0%20-11%20C3%20-5%205%20-3%2011%200%20C5%203%203%205%200%2011%20C-3%205%20-5%203%20-11%200%20C-5%20-3%20-3%20-5%200%20-11%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.8%22%2F%3E%3Cpath%20d%3D%22M0%20-6%20L6%200%20L0%206%20L-6%200%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23d4af37%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.8%22%20fill%3D%22%23e5c158%22%20fill-opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-14%22%20r%3D%220.85%22%20fill%3D%22%23cbd5e1%22%20fill-opacity%3D%220.22%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2214%22%20r%3D%220.85%22%20fill%3D%22%23cbd5e1%22%20fill-opacity%3D%220.22%22%2F%3E%3Ccircle%20cx%3D%22-14%22%20cy%3D%220%22%20r%3D%220.85%22%20fill%3D%22%23cbd5e1%22%20fill-opacity%3D%220.22%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%220%22%20r%3D%220.85%22%20fill%3D%22%23cbd5e1%22%20fill-opacity%3D%220.22%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M72%200%20L144%2072%20L72%20144%20L0%2072%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23d4af37%22%20stroke-opacity%3D%220.09%22%20stroke-width%3D%220.75%22%2F%3E%3Cpath%20d%3D%22M72%2010%20L134%2072%20L72%20134%20L10%2072%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23cbd5e1%22%20stroke-opacity%3D%220.06%22%20stroke-width%3D%220.6%22%20stroke-dasharray%3D%222%203%22%2F%3E%3Cg%20transform%3D%22translate%2872%2C72%29%22%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate%2845%29%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate%28135%29%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate%28225%29%22%2F%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate%28315%29%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%226%22%20fill%3D%22%230f1219%22%20stroke%3D%22%23d4af37%22%20stroke-opacity%3D%220.36%22%20stroke-width%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M0%20-4%20L4%200%20L0%204%20L-4%200%20Z%22%20fill%3D%22%23e5c158%22%20fill-opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.35%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%280%2C0%29%22%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate%28135%29%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28144%2C0%29%22%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate%28225%29%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28144%2C144%29%22%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate%28315%29%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%280%2C144%29%22%3E%3Cuse%20href%3D%22%23petal%22%20transform%3D%22rotate%2845%29%22%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%22%23truntum%22%20transform%3D%22translate%2872%2C0%29%22%2F%3E%3Cuse%20href%3D%22%23truntum%22%20transform%3D%22translate%2872%2C144%29%22%2F%3E%3Cuse%20href%3D%22%23truntum%22%20transform%3D%22translate%280%2C72%29%22%2F%3E%3Cuse%20href%3D%22%23truntum%22%20transform%3D%22translate%28144%2C72%29%22%2F%3E%3Cg%20fill%3D%22%23d4af37%22%20fill-opacity%3D%220.22%22%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2236%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%22108%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%22108%22%20r%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      background-size: auto, auto, auto, 144px 144px;
+      background-attachment: fixed;
+      color: #1e293b;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .hero-navy {
+      background:
+        radial-gradient(circle at 92% 12%, rgba(212,175,55,0.22) 0%, rgba(212,175,55,0) 45%),
+        linear-gradient(145deg, #ffffff 0%, #f1f5f9 55%, #e5e9f0 100%);
+      color: #1e293b !important;
+      border: 1px solid #d4af37;
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.95);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-navy::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #a67c00 0%, #d4af37 35%, #f5dc82 55%, #c59b27 80%, #9b7300 100%);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #c59b27 0%, #e5c158 50%, #b08312 100%);
+      color: #1c1917;
+      border: 1px solid #d4af37;
+      box-shadow: 0 6px 16px -6px rgba(180, 134, 11, 0.55);
+    }
+    .btn-gold:hover { filter: brightness(1.04); }
+    .gold-ring { border: 2px solid #d4af37; box-shadow: 0 4px 12px -4px rgba(184, 134, 11, 0.4); }
+    .silver-card {
+      background: #ffffff;
+      border: 1px solid #dfe5ec;
+      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.45);
+    }
+    .safe-pb { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+    .nav-pb { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<body class="min-h-screen safe-pb">
+  <div id="appRoot" class="max-w-md mx-auto px-4 pt-5 pb-6"></div>
+
+  <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl max-w-[90vw] text-center"></div>
+
+  <div id="photoModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 flex items-center justify-center p-4" onclick="closePhotoModal()">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-4 shadow-2xl space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div id="photoModalTitle" class="text-sm font-black text-slate-900">Foto Absensi</div>
+        <button type="button" onclick="closePhotoModal()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 cursor-pointer">Tutup</button>
+      </div>
+      <div id="photoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 bg-[#0f1219]/95 backdrop-blur border-t border-[#d4af37]/40 z-30 nav-pb">
+    <div id="bottomNav" class="max-w-md mx-auto grid grid-cols-5 h-16"></div>
+  </nav>
+
+  <script>
+    const CFG_KEY = "mjt_absen_hp_cfg_v1";
+    const DATA_KEY = "mjt_absen_hp_data_v1";
+
+    const DEFAULT_CFG = {
+      supabaseUrl: "",
+      supabaseAnonKey: "",
+      brandName: "CV. Mustofa Jaya Teknik",
+      scheduleIn: "07:00",
+      scheduleOut: "16:00",
+      adminPin: "serdadu58",
+      requireSelfie: true,
+      defaultEmpPin: "1234",
+      empPins: {},
+      logoDataUrl: "",
+      empPhotos: {},
+    };
+
+    const DEFAULT_DATA = {
+      activeEmpId: "EMP-DEMO-1",
+      employees: [
+        { id: "EMP-DEMO-1", nik: "MJT-001", name: "Samsul", dept: "Workshop" },
+        { id: "EMP-DEMO-2", nik: "MJT-002", name: "Budi", dept: "Rewinding" },
+        { id: "EMP-DEMO-3", nik: "MJT-003", name: "Adi", dept: "Teknisi Lapangan" },
+      ],
+      logs: [], // { id, empId, empName, nik, date, time, kind: 'IN'|'OUT', workMode: 'Workshop'|'Proyek / Dinas', location, note, gpsLat, gpsLng, gpsAcc, photoDataUrl, synced }
+      payrolls: [],
+      lastSyncAt: "",
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return JSON.parse(JSON.stringify(fallback));
+        return Object.assign(JSON.parse(JSON.stringify(fallback)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    let cfg = loadJson(CFG_KEY, DEFAULT_CFG);
+    let data = loadJson(DATA_KEY, DEFAULT_DATA);
+    let activeTab = "absen"; // absen | riwayat | admin | profil
+    let adminUnlocked = false;
+    let loggedInEmpId = localStorage.getItem("mjt_absen_logged_emp_v1") || "";
+    let showAdminLoginOnGate = false;
+    let draftWorkMode = "Workshop"; // Workshop | Proyek / Dinas
+    let draftLocation = "";
+    let draftNote = "";
+    let draftGps = { lat: null, lng: null, acc: null, status: "" };
+    let draftPhoto = "";
+    let syncStatus = { state: "idle", msg: "" };
+    let clockTimer = null;
+
+    function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {} }
+    function saveData() { try { localStorage.setItem(DATA_KEY, JSON.stringify(data)); } catch (e) {} }
+
+    function handleLogoError(img) {
+      if (!img || !img.parentNode) return;
+      img.style.display = "none";
+      img.parentNode.innerHTML = '<span class="text-[#9b7300] font-black text-xl">MJT</span>';
+    }
+
+    function compressSquareImage(file, maxSize, preservePng, cb) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width, h = img.height;
+          if (w > maxSize || h > maxSize) {
+            if (w >= h) { h = Math.round(h * (maxSize / w)); w = maxSize; }
+            else { w = Math.round(w * (maxSize / h)); h = maxSize; }
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          const mime = preservePng && file.type === "image/png" ? "image/png" : "image/jpeg";
+          cb(c.toDataURL(mime, 0.82));
+        };
+        img.onerror = function () { showToast("File gambar tidak dapat dibaca."); };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function uploadAppLogo(evt) {
+      const file = evt.target && evt.target.files && evt.target.files[0];
+      if (!file) return;
+      compressSquareImage(file, 256, true, function (dataUrl) {
+        cfg.logoDataUrl = dataUrl;
+        saveCfg();
+        renderApp();
+        pushEmpMediaToMjt().then(res => {
+          if (res.ok) showToast("Logo diperbarui & disinkronkan ke server!");
+          else if (res.reason === "no_cfg") showToast("Logo diperbarui lokal.");
+          else showToast("Logo disimpan lokal (server offline).");
+        });
+      });
+    }
+
+    function removeAppLogo() {
+      cfg.logoDataUrl = "";
+      saveCfg();
+      renderApp();
+      pushEmpMediaToMjt().then(res => {
+        if (res.ok) showToast("Logo dikembalikan & disinkronkan ke server!");
+        else showToast("Logo dikembalikan ke default.");
+      });
+    }
+
+    function uploadEmpPhotoByAdmin(empId, evt) {
+      const file = evt.target && evt.target.files && evt.target.files[0];
+      if (!file) return;
+      compressSquareImage(file, 256, false, function (dataUrl) {
+        if (!cfg.empPhotos || typeof cfg.empPhotos !== "object") cfg.empPhotos = {};
+        cfg.empPhotos[empId] = dataUrl;
+        saveCfg();
+        renderApp();
+        pushEmpMediaToMjt().then(res => {
+          if (res.ok) showToast("Foto karyawan disimpan & disinkronkan ke server!");
+          else if (res.reason === "no_cfg") showToast("Foto karyawan disimpan lokal (Supabase belum terhubung).");
+          else showToast("Foto disimpan lokal (gagal sinkron: " + res.reason + ")");
+        });
+      });
+    }
+
+    function removeEmpPhotoByAdmin(empId) {
+      if (cfg.empPhotos && cfg.empPhotos[empId]) {
+        delete cfg.empPhotos[empId];
+        saveCfg();
+        renderApp();
+        pushEmpMediaToMjt().then(res => {
+          if (res.ok) showToast("Foto karyawan dihapus & disinkronkan!");
+          else showToast("Foto karyawan dihapus lokal.");
+        });
+      }
+    }
+
+    function logoImgHtml(sizeCls) {
+      const sc = sizeCls || "w-20 h-20";
+      const srcUrl = cfg.logoDataUrl || "icon-192.png";
+      return `<div class="${sc} rounded-full bg-white p-1 gold-ring shrink-0 overflow-hidden flex items-center justify-center"><img src="${srcUrl}" alt="Logo MJT" class="w-full h-full rounded-full object-cover" onerror="handleLogoError(this)" /></div>`;
+    }
+
+    function empAvatarHtml(emp, sizeCls) {
+      const sc = sizeCls || "w-14 h-14";
+      const photo = (cfg.empPhotos && emp && cfg.empPhotos[emp.id]) || "";
+      if (photo) {
+        return `<div class="${sc} rounded-full gold-ring shrink-0 overflow-hidden bg-white"><img src="${photo}" alt="${escapeHtml(emp.name)}" class="w-full h-full object-cover" /></div>`;
+      }
+      const init = String((emp && emp.name) || "?").trim().slice(0, 2).toUpperCase();
+      return `<div class="${sc} rounded-full gold-ring shrink-0 bg-gradient-to-br from-white to-slate-200 text-[#8a6508] flex items-center justify-center font-black text-base">${escapeHtml(init)}</div>`;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBox");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function getWibNow() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      return new Date(utc + 7 * 3600000);
+    }
+
+    function todayISO() {
+      const d = getWibNow();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function nowHMS() {
+      const d = getWibNow();
+      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0");
+    }
+
+    function formatDateIndo(d) {
+      const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      return days[d.getDay()] + ", " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+    }
+
+    function getGreeting(h) {
+      if (h < 11) return "Selamat pagi,";
+      if (h < 15) return "Selamat siang,";
+      if (h < 18) return "Selamat sore,";
+      return "Selamat malam,";
+    }
+
+    function getActiveEmp() {
+      const found = data.employees.find(e => e.id === data.activeEmpId);
+      if (found) return found;
+      if (data.employees.length) {
+        data.activeEmpId = data.employees[0].id;
+        return data.employees[0];
+      }
+      return { id: "", nik: "", name: "Karyawan", dept: "-" };
+    }
+
+    function timeToMinutes(hms) {
+      const p = String(hms || "").split(":").map(Number);
+      if (p.length < 2 || isNaN(p[0]) || isNaN(p[1])) return null;
+      return p[0] * 60 + p[1];
+    }
+
+    function computeTodayStatus(empId) {
+      const today = todayISO();
+      const todays = data.logs
+        .filter(l => l.empId === empId && l.date === today)
+        .sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+      const inLog = todays.find(l => l.kind === "IN") || null;
+      const outLog = [...todays].reverse().find(l => l.kind === "OUT") || null;
+      let duration = "-";
+      if (inLog && outLog) {
+        const m1 = timeToMinutes(inLog.time);
+        const m2 = timeToMinutes(outLog.time);
+        if (m1 != null && m2 != null && m2 >= m1) {
+          const diff = m2 - m1;
+          duration = Math.floor(diff / 60) + "j " + (diff % 60) + "m";
+        }
+      }
+      return { today, inLog, outLog, duration, count: todays.length };
+    }
+
+    function getSupabaseClient() {
+      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) return null;
+      try {
+        return window.supabase.createClient(cfg.supabaseUrl.trim(), cfg.supabaseAnonKey.trim());
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Pull employee list & status from CV. MJT ERP (table: mjt_app_state, id: MJT_MAIN)
+    async function syncPullFromMjt(silent) {
+      const client = getSupabaseClient();
+      if (!client) {
+        if (!silent) showToast("Koneksi Supabase belum diisi (menu Admin).");
+        return false;
+      }
+      syncStatus = { state: "loading", msg: "Menyinkronkan..." };
+      renderApp();
+      try {
+        const { data: row, error } = await client
+          .from("mjt_app_state")
+          .select("payload, updated_at")
+          .eq("id", "MJT_MAIN")
+          .maybeSingle();
+        if (error) throw error;
+        if (row && row.payload && typeof row.payload === "object") {
+          const p = row.payload;
+          if (p.brand && p.brand.name) cfg.brandName = p.brand.name;
+          if (Array.isArray(p.employees) && p.employees.length) {
+            data.employees = p.employees.map(e => ({
+              id: String(e.id || e.nik || e.name),
+              nik: String(e.nik || e.id || ""),
+              name: String(e.name || "Karyawan"),
+              dept: String(e.position || e.dept || e.department || "Karyawan"),
+            }));
+            if (!data.employees.some(e => e.id === data.activeEmpId)) {
+              data.activeEmpId = data.employees[0].id;
+            }
+          }
+          if (Array.isArray(p.payrolls)) {
+            data.payrolls = p.payrolls.map(s => ({
+              id: s.id || "",
+              date: s.date || "",
+              period: s.period || "",
+              periodLabel: s.periodLabel || s.period || "",
+              employeeId: s.employeeId || "",
+              employeeNik: s.employeeNik || "",
+              employeeName: s.employeeName || "",
+              employeeRole: s.employeeRole || "",
+              empType: s.empType || "",
+              dailyRate: Math.round(Number(s.dailyRate) || 0),
+              workDays: Number(s.workDays) || 0,
+              otHours: Number(s.otHours) || 0,
+              pocketMoney: Math.round(Number(s.pocketMoney) || 0),
+              adjAmount: Math.round(Number(s.adjAmount) || 0),
+              allowance: Math.round(Number(s.allowance) || 0),
+              boronganItems: Array.isArray(s.boronganItems) ? s.boronganItems : [],
+              boronganTotal: Math.round(Number(s.boronganTotal) || 0),
+              baseTotal: Math.round(Number(s.baseTotal) || 0),
+              overtime: Math.round(Number(s.overtime) || 0),
+              grossPay: Math.round(Number(s.grossPay) || 0),
+              deduction: Math.round(Number(s.deduction) || 0),
+              pph21: Math.round(Number(s.pph21) || 0),
+              netPay: Math.round(Number(s.netPay) || 0),
+            }));
+          }
+          if (p.absenEmpPins && typeof p.absenEmpPins === "object") {
+            cfg.empPins = Object.assign({}, p.absenEmpPins);
+          }
+          if (p.absenEmpPhotos && typeof p.absenEmpPhotos === "object") {
+            cfg.empPhotos = Object.assign({}, p.absenEmpPhotos);
+          }
+          if (typeof p.absenLogoDataUrl === "string") {
+            cfg.logoDataUrl = p.absenLogoDataUrl;
+          }
+          data.lastSyncAt = new Date().toISOString();
+          saveCfg();
+          saveData();
+          syncStatus = { state: "ok", msg: "Terhubung ke MJT ERP" };
+          if (!silent) showToast("Data karyawan berhasil disinkronkan dari MJT ERP!");
+        }
+        renderApp();
+        return true;
+      } catch (err) {
+        syncStatus = { state: "err", msg: "Gagal sinkron: " + (err.message || err) };
+        if (!silent) showToast("Gagal terhubung ke Supabase MJT.");
+        renderApp();
+        return false;
+      }
+    }
+
+    // Push ONLY absenEmpPins to MJT ERP (zero-SQL & non-jurnal) so Admin can reset employee PINs remotely
+    async function pushEmpPinsToMjt() {
+      const client = getSupabaseClient();
+      if (!client) return { ok: false, reason: "no_cfg" };
+      try {
+        const { data: row, error } = await client
+          .from("mjt_app_state")
+          .select("payload, brand_name")
+          .eq("id", "MJT_MAIN")
+          .maybeSingle();
+        if (error) throw error;
+        if (!row || !row.payload || typeof row.payload !== "object") {
+          throw new Error("Row MJT_MAIN tidak ditemukan di mjt_app_state.");
+        }
+        const payload = Object.assign({}, row.payload, {
+          absenEmpPins: (cfg.empPins && typeof cfg.empPins === "object") ? Object.assign({}, cfg.empPins) : {},
+        });
+        const { error: upErr } = await client
+          .from("mjt_app_state")
+          .update({
+            brand_name: row.brand_name || cfg.brandName,
+            payload,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", "MJT_MAIN");
+        if (upErr) throw upErr;
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, reason: String(err.message || err) };
+      }
+    }
+
+    async function pushEmpMediaToMjt() {
+      const client = getSupabaseClient();
+      if (!client) return { ok: false, reason: "no_cfg" };
+      try {
+        const { data: row, error } = await client
+          .from("mjt_app_state")
+          .select("payload, brand_name")
+          .eq("id", "MJT_MAIN")
+          .maybeSingle();
+        if (error) throw error;
+        if (!row || !row.payload || typeof row.payload !== "object") {
+          throw new Error("Row MJT_MAIN tidak ditemukan di mjt_app_state.");
+        }
+        const payload = Object.assign({}, row.payload, {
+          absenEmpPhotos: (cfg.empPhotos && typeof cfg.empPhotos === "object") ? Object.assign({}, cfg.empPhotos) : {},
+          absenLogoDataUrl: cfg.logoDataUrl || "",
+        });
+        const { error: upErr } = await client
+          .from("mjt_app_state")
+          .update({
+            brand_name: row.brand_name || cfg.brandName,
+            payload,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", "MJT_MAIN");
+        if (upErr) throw upErr;
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, reason: String(err.message || err) };
+      }
+    }
+
+    async function syncPushAllEmpPins() {
+      const resPins = await pushEmpPinsToMjt();
+      const resMedia = await pushEmpMediaToMjt();
+      if (resPins.ok && resMedia.ok) showToast("Semua PIN, foto & logo tersinkron ke Supabase!");
+      else if (resPins.reason === "no_cfg") showToast("Supabase belum dihubungkan.");
+      else showToast("Gagal sinkron sebagian: " + (resPins.reason || resMedia.reason));
+    }
+
+    // Push ONLY attendanceLogs & fieldAttendanceLogs to MJT ERP without touching accounting/tax/invoices
+    async function pushLogsToMjt(newLogs) {
+      const client = getSupabaseClient();
+      if (!client) return { ok: false, reason: "no_cfg" };
+      try {
+        const { data: row, error } = await client
+          .from("mjt_app_state")
+          .select("payload, brand_name")
+          .eq("id", "MJT_MAIN")
+          .maybeSingle();
+        if (error) throw error;
+        if (!row || !row.payload || typeof row.payload !== "object") {
+          throw new Error("Row MJT_MAIN tidak ditemukan di mjt_app_state.");
+        }
+        const payload = Object.assign({}, row.payload);
+        if (!Array.isArray(payload.attendanceLogs)) payload.attendanceLogs = [];
+        if (!Array.isArray(payload.fieldAttendanceLogs)) payload.fieldAttendanceLogs = [];
+
+        const existingKeys = {};
+        payload.attendanceLogs.forEach(l => {
+          existingKeys[(l.pin || "") + "|" + (l.date || "") + "|" + (l.time || "")] = true;
+        });
+
+        const existingFieldIds = {};
+        payload.fieldAttendanceLogs.forEach(f => { existingFieldIds[f.id] = true; });
+
+        newLogs.forEach(it => {
+          const pinVal = String(it.nik || it.empId || "").trim();
+          const k = pinVal + "|" + it.date + "|" + it.time;
+          if (!existingKeys[k]) {
+            payload.attendanceLogs.push({
+              pin: pinVal,
+              name: it.empName,
+              date: it.date,
+              time: it.time,
+              source: it.workMode === "Workshop" ? "mobile_workshop" : "mobile_field",
+              note: it.workMode + (it.location ? " — " + it.location : "") + (it.note ? " (" + it.note + ")" : "")
+            });
+            existingKeys[k] = true;
+          }
+          if (!existingFieldIds[it.id]) {
+            payload.fieldAttendanceLogs.unshift({
+              id: it.id,
+              empId: it.empId,
+              empName: it.empName,
+              nik: pinVal,
+              date: it.date,
+              type: it.kind === "IN" ? ("Masuk " + it.workMode) : ("Pulang " + it.workMode),
+              timeIn: it.kind === "IN" ? it.time.slice(0, 5) : "",
+              timeOut: it.kind === "OUT" ? it.time.slice(0, 5) : "",
+              timeLabel: it.time.slice(0, 5),
+              location: it.location || it.workMode,
+              note: it.note || "",
+              gpsLat: it.gpsLat,
+              gpsLng: it.gpsLng,
+              gpsAcc: it.gpsAcc,
+              photoDataUrl: it.photoDataUrl || "",
+              submittedBy: "Absensi HP (" + it.empName + ")",
+              createdAt: new Date().toISOString()
+            });
+            existingFieldIds[it.id] = true;
+          }
+        });
+
+        if (payload.fieldAttendanceLogs.length > 300) payload.fieldAttendanceLogs.length = 300;
+
+        const { error: upErr } = await client
+          .from("mjt_app_state")
+          .upsert({
+            id: "MJT_MAIN",
+            brand_name: row.brand_name || cfg.brandName || "CV. MUSTOFA JAYA TEKNIK",
+            payload: payload,
+            updated_at: new Date().toISOString()
+          }, { onConflict: "id" });
+        if (upErr) throw upErr;
+
+        newLogs.forEach(it => { it.synced = true; });
+        data.lastSyncAt = new Date().toISOString();
+        saveData();
+        syncStatus = { state: "ok", msg: "Tersinkron ke MJT ERP" };
+        return { ok: true };
+      } catch (err) {
+        syncStatus = { state: "err", msg: "Gagal kirim: " + (err.message || err) };
+        return { ok: false, reason: err.message || String(err) };
+      }
+    }
+
+    async function syncPendingLogs() {
+      const pending = data.logs.filter(l => !l.synced);
+      if (!pending.length) {
+        await syncPullFromMjt(false);
+        return;
+      }
+      const res = await pushLogsToMjt(pending);
+      if (res.ok) showToast(pending.length + " absen berhasil dikirim ke Sistem MJT!");
+      else showToast("Belum terkirim: tersimpan lokal di HP.");
+      renderApp();
+    }
+
+    // GPS & Selfie Helpers
+    function captureGps(cb) {
+      if (!navigator.geolocation) {
+        draftGps.status = "Browser tidak mendukung GPS.";
+        showToast(draftGps.status);
+        renderApp();
+        if (cb) cb(false);
+        return;
+      }
+      draftGps.status = "Mengambil lokasi GPS...";
+      const stEl = document.getElementById("gpsStatusText");
+      if (stEl) stEl.textContent = draftGps.status;
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          draftGps.lat = Number(pos.coords.latitude.toFixed(6));
+          draftGps.lng = Number(pos.coords.longitude.toFixed(6));
+          draftGps.acc = Math.round(pos.coords.accuracy || 0);
+          draftGps.status = "Lokasi terdeteksi (±" + draftGps.acc + " m)";
+          showToast("Lokasi GPS berhasil diambil.");
+          renderApp();
+          if (cb) cb(true);
+        },
+        function (err) {
+          const isInsecure = location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1";
+          if (isInsecure) draftGps.status = "GPS butuh alamat https:// — lokasi manual tetap bisa diisi.";
+          else if (err && err.code === 1) draftGps.status = "Izin lokasi ditolak di browser HP.";
+          else draftGps.status = "GPS belum aktif / sinyal lemah.";
+          renderApp();
+          if (cb) cb(false);
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function handleSelfieUpload(evt) {
+      const file = evt.target && evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+          const maxW = 540;
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          draftPhoto = c.toDataURL("image/jpeg", 0.62);
+          showToast("Foto selfie siap diunggah.");
+          renderApp();
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function doAttend(kind) {
+      const emp = getActiveEmp();
+      if (!emp.id) { showToast("Pilih profil karyawan dulu."); return; }
+      if (cfg.requireSelfie && !draftPhoto) {
+        showToast("Ambil foto selfie bukti absensi terlebih dahulu.");
+        return;
+      }
+      if (draftWorkMode === "Proyek / Dinas" && !draftLocation.trim()) {
+        showToast("Isi nama proyek / lokasi dinas terlebih dahulu.");
+        return;
+      }
+
+      const logItem = {
+        id: "ABS-" + Date.now().toString(36).toUpperCase(),
+        empId: emp.id,
+        empName: emp.name,
+        nik: emp.nik || emp.id,
+        date: todayISO(),
+        time: nowHMS(),
+        kind, // IN | OUT
+        workMode: draftWorkMode,
+        location: draftLocation.trim() || (draftWorkMode === "Workshop" ? "Workshop CV. MJT" : "Proyek / Dinas"),
+        note: draftNote.trim(),
+        gpsLat: draftGps.lat,
+        gpsLng: draftGps.lng,
+        gpsAcc: draftGps.acc,
+        photoDataUrl: draftPhoto || "",
+        synced: false
+      };
+
+      data.logs.unshift(logItem);
+      if (data.logs.length > 200) data.logs.length = 200;
+      saveData();
+
+      // Clear draft
+      draftPhoto = "";
+      draftNote = "";
+      if (draftWorkMode === "Proyek / Dinas") draftLocation = "";
+
+      if (getSupabaseClient()) {
+        const res = await pushLogsToMjt([logItem]);
+        if (res.ok) showToast((kind === "IN" ? "Absen Masuk" : "Absen Pulang") + " berhasil & tersinkron ke MJT!");
+        else showToast((kind === "IN" ? "Absen Masuk" : "Absen Pulang") + " tersimpan di HP (akan sinkron nanti).");
+      } else {
+        showToast((kind === "IN" ? "Absen Masuk" : "Absen Pulang") + " tersimpan lokal di HP.");
+      }
+      renderApp();
+    }
+
+    function openPhotoModal(id) {
+      const it = data.logs.find(x => x.id === id);
+      if (!it) return;
+      const mapUrl = (it.gpsLat != null && it.gpsLng != null) ? ("https://maps.google.com/?q=" + it.gpsLat + "," + it.gpsLng) : "";
+      document.getElementById("photoModalTitle").textContent = (it.kind === "IN" ? "Absen Masuk" : "Absen Pulang") + " — " + it.empName;
+      document.getElementById("photoModalBody").innerHTML = `
+        <div class="text-xs text-slate-600 space-y-1">
+          <div><b>${escapeHtml(it.date)}</b> • ${escapeHtml(it.time)} WIB</div>
+          <div>${escapeHtml(it.workMode)} — ${escapeHtml(it.location)}</div>
+          ${it.note ? `<div class="text-slate-500">Catatan: ${escapeHtml(it.note)}</div>` : ""}
+          ${mapUrl ? `<div><a href="${mapUrl}" target="_blank" rel="noopener" class="text-blue-700 font-bold underline">Buka Titik Google Maps</a></div>` : ""}
+        </div>
+        ${it.photoDataUrl ? `<img src="${it.photoDataUrl}" class="w-full rounded-xl border border-slate-200 mt-2" />` : `<div class="p-6 text-center text-xs text-slate-400 bg-slate-50 rounded-xl mt-2">Tidak ada foto</div>`}
+      `;
+      document.getElementById("photoModal").classList.remove("hidden");
+    }
+    function closePhotoModal() { document.getElementById("photoModal").classList.add("hidden"); }
+
+    function saveAdminCfg(e) {
+      e.preventDefault();
+      const f = e.target;
+      cfg.supabaseUrl = f.supabaseUrl.value.trim();
+      cfg.supabaseAnonKey = f.supabaseAnonKey.value.trim();
+      cfg.scheduleIn = f.scheduleIn.value || "07:00";
+      cfg.scheduleOut = f.scheduleOut.value || "16:00";
+      cfg.requireSelfie = f.requireSelfie.checked;
+      if (f.adminPin.value.trim()) cfg.adminPin = f.adminPin.value.trim();
+      saveCfg();
+      showToast("Pengaturan disimpan.");
+      if (cfg.supabaseUrl && cfg.supabaseAnonKey) syncPullFromMjt(false);
+      else renderApp();
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      if (e.target.pin.value === cfg.adminPin) {
+        adminUnlocked = true;
+        showAdminLoginOnGate = false;
+        activeTab = "admin";
+        renderApp();
+      } else {
+        showToast("PIN Admin salah.");
+      }
+    }
+
+    function getEmpPin(empId) {
+      if (cfg.empPins && typeof cfg.empPins === "object" && cfg.empPins[empId]) {
+        return String(cfg.empPins[empId]);
+      }
+      return String(cfg.defaultEmpPin || "1234");
+    }
+
+    async function submitEmpLogin(e) {
+      e.preventDefault();
+      const idInput = (e.target.identifier.value || "").trim().toLowerCase();
+      const pinInput = (e.target.pin.value || "").trim();
+      if (!idInput || !pinInput) {
+        showToast("Isi NIK/Nama dan PIN terlebih dahulu.");
+        return;
+      }
+      if (getSupabaseClient()) {
+        try {
+          const client = getSupabaseClient();
+          const { data: row } = await client
+            .from("mjt_app_state")
+            .select("payload")
+            .eq("id", "MJT_MAIN")
+            .maybeSingle();
+          if (row && row.payload && typeof row.payload === "object") {
+            const p = row.payload;
+            if (Array.isArray(p.employees) && p.employees.length) {
+              data.employees = p.employees.map(empRow => ({
+                id: String(empRow.id || empRow.nik || empRow.name),
+                nik: String(empRow.nik || empRow.id || ""),
+                name: String(empRow.name || "Karyawan"),
+                dept: String(empRow.position || empRow.dept || empRow.department || "Karyawan"),
+              }));
+              saveData();
+            }
+            if (p.absenEmpPins && typeof p.absenEmpPins === "object") {
+              cfg.empPins = Object.assign({}, p.absenEmpPins);
+            }
+            if (p.absenEmpPhotos && typeof p.absenEmpPhotos === "object") {
+              cfg.empPhotos = Object.assign({}, p.absenEmpPhotos);
+            }
+            if (typeof p.absenLogoDataUrl === "string") {
+              cfg.logoDataUrl = p.absenLogoDataUrl;
+            }
+            saveCfg();
+          }
+        } catch (err) {
+          // Offline fallback: use cached local employees & PINs
+        }
+      }
+      const emp = data.employees.find(x =>
+        String(x.nik || "").trim().toLowerCase() === idInput ||
+        String(x.id || "").trim().toLowerCase() === idInput ||
+        String(x.name || "").trim().toLowerCase() === idInput
+      );
+      if (!emp) {
+        showToast("NIK / Nama karyawan tidak ditemukan.");
+        return;
+      }
+      if (pinInput !== getEmpPin(emp.id)) {
+        showToast("PIN pribadi salah.");
+        return;
+      }
+      loggedInEmpId = emp.id;
+      data.activeEmpId = emp.id;
+      localStorage.setItem("mjt_absen_logged_emp_v1", emp.id);
+      saveData();
+      activeTab = "absen";
+      showToast("Selamat datang, " + emp.name + "!");
+      renderApp();
+    }
+
+    function logoutEmp() {
+      loggedInEmpId = "";
+      localStorage.removeItem("mjt_absen_logged_emp_v1");
+      adminUnlocked = false;
+      showAdminLoginOnGate = false;
+      draftPhoto = "";
+      draftNote = "";
+      renderApp();
+    }
+
+    function changeOwnPin(e) {
+      e.preventDefault();
+      const emp = getActiveEmp();
+      const oldPin = (e.target.oldPin.value || "").trim();
+      const newPin = (e.target.newPin.value || "").trim();
+      if (oldPin !== getEmpPin(emp.id)) {
+        showToast("PIN lama tidak sesuai.");
+        return;
+      }
+      if (newPin.length < 4) {
+        showToast("PIN baru minimal 4 digit.");
+        return;
+      }
+      if (!cfg.empPins || typeof cfg.empPins !== "object") cfg.empPins = {};
+      cfg.empPins[emp.id] = newPin;
+      saveCfg();
+      e.target.reset();
+      showToast("PIN pribadi diperbarui, menyinkronkan...");
+      pushEmpPinsToMjt().then(res => {
+        if (res.ok) showToast("PIN pribadi tersinkron ke server!");
+        else if (res.reason !== "no_cfg") showToast("PIN tersimpan lokal (server offline).");
+      });
+    }
+
+    async function saveEmpPinByAdmin(empId, pinVal) {
+      const clean = String(pinVal || "").trim();
+      if (!clean) {
+        if (cfg.empPins) delete cfg.empPins[empId];
+      } else {
+        if (!cfg.empPins || typeof cfg.empPins !== "object") cfg.empPins = {};
+        cfg.empPins[empId] = clean;
+      }
+      saveCfg();
+      const res = await pushEmpPinsToMjt();
+      if (res.ok) showToast("PIN karyawan disimpan & disinkronkan ke server!");
+      else if (res.reason === "no_cfg") showToast("PIN disimpan lokal (Supabase belum terhubung).");
+      else showToast("PIN disimpan lokal (gagal sinkron: " + res.reason + ")");
+    }
+
+    function renderLoginGate() {
+      return `
+        <div class="min-h-[82vh] flex flex-col justify-center space-y-4">
+          <div class="hero-navy text-white rounded-3xl p-6 shadow-xl text-center">
+            <div class="flex justify-center mb-3">${logoImgHtml("w-20 h-20")}</div>
+            <div class="text-lg font-black">${escapeHtml(cfg.brandName)}</div>
+            <div class="text-xs font-bold tracking-wide text-[#9b7300] mt-1">Login Absensi Karyawan</div>
+          </div>
+
+          ${!showAdminLoginOnGate ? `
+            <form onsubmit="submitEmpLogin(event)" class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-3.5">
+              <div>
+                <label class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">NIK / No. Karyawan atau Nama</label>
+                <input name="identifier" type="text" required autocomplete="username" placeholder="Contoh: MJT-001 atau Samsul" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">PIN Pribadi</label>
+                <input name="pin" type="password" required autocomplete="current-password" placeholder="Masukkan PIN" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-bold" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-2xl btn-gold text-sm font-black shadow-md cursor-pointer">MASUK ABSENSI</button>
+              <div class="text-center text-[11px] text-slate-400">
+                Daftar nama karyawan lain disembunyikan untuk menjaga privasi.
+              </div>
+              <div class="pt-2 border-t border-slate-100 text-center">
+                <button type="button" onclick="showAdminLoginOnGate=true;renderApp()" class="text-[11px] font-bold text-[#9b7300] hover:underline cursor-pointer">Masuk sebagai Admin / Pengaturan Koneksi</button>
+              </div>
+            </form>` : `
+            <form onsubmit="unlockAdmin(event)" class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-3.5">
+              <div class="text-sm font-black text-slate-900">Login Admin Koneksi</div>
+              <div>
+                <label class="block text-[11px] font-extrabold text-slate-600 uppercase mb-1">PIN Admin</label>
+                <input name="pin" type="password" required placeholder="Masukkan PIN Admin" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-bold" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-2xl btn-gold font-black text-sm font-black cursor-pointer">BUKA PANEL ADMIN</button>
+              <button type="button" onclick="showAdminLoginOnGate=false;renderApp()" class="w-full py-2 text-xs font-bold text-slate-500 cursor-pointer">← Kembali ke Login Karyawan</button>
+            </form>`}
+        </div>`;
+    }
+
+    function selectProfile(empId) {
+      data.activeEmpId = empId;
+      saveData();
+      showToast("Profil aktif diganti ke " + getActiveEmp().name);
+      activeTab = "absen";
+      renderApp();
+    }
+
+    // ============ VIEWS ============
+    function renderAbsenTab() {
+      const emp = getActiveEmp();
+      const now = getWibNow();
+      const st = computeTodayStatus(emp.id);
+      const schedMins = timeToMinutes(cfg.scheduleIn) ?? 420;
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const isLate = nowMins > schedMins;
+      const mapUrl = (draftGps.lat != null && draftGps.lng != null) ? ("https://maps.google.com/?q=" + draftGps.lat + "," + draftGps.lng) : "";
+      const hasIn = !!st.inLog;
+      const hasOut = !!st.outLog;
+      const pendingCount = data.logs.filter(l => !l.synced).length;
+
+      return `
+        <div class="space-y-4">
+          <!-- Hero Silver & Gold Card -->
+          <div class="hero-navy rounded-3xl p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${empAvatarHtml(emp, "w-12 h-12")}
+                <div class="min-w-0">
+                  <div class="text-[11px] text-[#8a6508] font-bold">${getGreeting(now.getHours())}</div>
+                  <div class="text-lg font-black tracking-tight text-slate-900 truncate">${escapeHtml(emp.name)}</div>
+                  <div class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-slate-600">
+                    <span>📅</span><span>${formatDateIndo(now)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div id="liveClock" class="text-2xl font-black tracking-tight text-slate-900 tabular-nums">${nowHMS()}</div>
+                <div class="text-[10px] text-[#9b7300] font-bold">WIB • UTC+7</div>
+              </div>
+            </div>
+            <div class="border-t border-slate-300/70 mt-4 pt-3 flex items-center justify-between text-[11px]">
+              <div class="flex items-center gap-1.5 font-semibold text-slate-600">
+                <span>🕒</span><span>Jadwal: <b class="text-slate-900">${escapeHtml(cfg.scheduleIn)} – ${escapeHtml(cfg.scheduleOut)}</b></span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${isLate ? "bg-amber-50 border-[#d4af37]/60 text-[#8a6508]" : "bg-emerald-50 border-emerald-200 text-emerald-700"}">
+                ${isLate ? "Lewat " + escapeHtml(cfg.scheduleIn) + " WIB" : "Tepat Waktu"}
+              </span>
+            </div>
+          </div>
+
+          <!-- Status Hari Ini Card -->
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-sm font-black text-slate-900">
+                <span class="text-[#9b7300]">📈</span><span>Status Hari Ini</span>
+              </div>
+              <button onclick="syncPendingLogs()" class="text-xs font-bold text-[#9b7300] hover:underline flex items-center gap-1 cursor-pointer">
+                <span>↻</span><span>${pendingCount > 0 ? "Kirim (" + pendingCount + ")" : "Perbarui"}</span>
+              </button>
+            </div>
+            <div class="rounded-xl bg-slate-100 px-3 py-2 text-xs text-slate-600 font-semibold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full ${hasIn && hasOut ? "bg-emerald-500" : hasIn ? "bg-blue-500" : "bg-slate-400"}"></span>
+              <span>${hasIn && hasOut ? "Absensi hari ini lengkap." : hasIn ? "Sudah absen masuk — jangan lupa absen pulang." : "Belum ada absensi hari ini."}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 px-1">
+                <div class="text-[10px] text-slate-500 font-semibold">Masuk</div>
+                <div class="text-xs font-black text-slate-800 mt-0.5 tabular-nums">${hasIn ? escapeHtml(st.inLog.time) : "--:--:--"}</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 px-1">
+                <div class="text-[10px] text-slate-500 font-semibold">Pulang</div>
+                <div class="text-xs font-black text-slate-800 mt-0.5 tabular-nums">${hasOut ? escapeHtml(st.outLog.time) : "--:--:--"}</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 px-1">
+                <div class="text-[10px] text-slate-500 font-semibold">Durasi</div>
+                <div class="text-xs font-black text-slate-800 mt-0.5 tabular-nums">${escapeHtml(st.duration)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Absensi Card -->
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-4">
+            <div>
+              <div class="text-xs font-bold text-slate-700 mb-2">Jenis Lokasi Kerja</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="draftWorkMode='Workshop';renderApp()" class="py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer ${draftWorkMode === "Workshop" ? "border-[#d4af37] text-[#7c5c00] bg-amber-50/60" : "border-slate-200 text-slate-600 bg-white"}">🔧 Workshop</button>
+                <button type="button" onclick="draftWorkMode='Proyek / Dinas';renderApp()" class="py-2.5 px-3 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer ${draftWorkMode === "Proyek / Dinas" ? "border-[#d4af37] text-[#7c5c00] bg-amber-50/60" : "border-slate-200 text-slate-600 bg-white"}">⛑ Proyek / Dinas</button>
+              </div>
+            </div>
+
+            ${draftWorkMode === "Proyek / Dinas" ? `
+              <div class="space-y-2">
+                <input value="${escapeHtml(draftLocation)}" oninput="draftLocation=this.value" placeholder="Nama Proyek / Pelanggan *" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold" />
+                <input value="${escapeHtml(draftNote)}" oninput="draftNote=this.value" placeholder="Catatan pekerjaan (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+              </div>` : ""}
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><span>📍</span><span>Lokasi GPS</span></div>
+                <button type="button" onclick="captureGps()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">Ambil Lokasi</button>
+              </div>
+              <div id="gpsStatusText" class="text-[11px] text-slate-500">
+                ${escapeHtml(draftGps.status || "Lokasi akan diambil otomatis saat Anda menekan absen, atau cek sekarang.")}
+              </div>
+              ${mapUrl ? `<div class="text-[11px] font-bold text-blue-700"><a href="${mapUrl}" target="_blank" rel="noopener" class="underline">${draftGps.lat}, ${draftGps.lng} — Buka Maps</a></div>` : ""}
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-slate-700 mb-2">Foto Selfie Bukti Absensi ${cfg.requireSelfie ? '<span class="text-rose-600">*</span>' : ''}</div>
+              ${draftPhoto ? `
+                <div class="relative rounded-2xl overflow-hidden border border-slate-200">
+                  <img src="${draftPhoto}" class="w-full max-h-56 object-cover" />
+                  <button type="button" onclick="draftPhoto='';renderApp()" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[10px] font-bold cursor-pointer">Ganti Foto</button>
+                </div>` : `
+                <label class="block rounded-2xl border-2 border-dashed border-slate-300 hover:border-[#d4af37] bg-slate-50/60 py-6 px-4 text-center cursor-pointer transition">
+                  <div class="text-2xl text-slate-400 mb-1">📷</div>
+                  <div class="text-xs font-extrabold text-slate-800">Ambil atau Pilih Foto Selfie</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Otomatis dikompres agar hemat kuota &amp; cepat diunggah</div>
+                  <input type="file" accept="image/*" capture="user" onchange="handleSelfieUpload(event)" class="hidden" />
+                </label>`}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="doAttend('IN')" class="py-3.5 rounded-2xl text-xs font-black tracking-wide transition cursor-pointer ${!hasIn ? "btn-gold" : "bg-slate-200 text-slate-600"}">
+                → ABSEN MASUK
+              </button>
+              <button type="button" onclick="doAttend('OUT')" class="py-3.5 rounded-2xl text-xs font-black tracking-wide transition cursor-pointer ${hasIn && !hasOut ? "bg-emerald-700 hover:bg-emerald-800 text-white shadow-md" : "bg-slate-200 text-slate-500"}">
+                ← ABSEN PULANG
+              </button>
+            </div>
+            <div class="text-center text-[10px] text-slate-400">
+              Pastikan izin kamera &amp; GPS aktif pada browser Anda.
+              ${cfg.supabaseUrl ? `• <span class="text-emerald-600 font-bold">Sinkron MJT ERP</span>` : `• <span class="text-amber-600 font-bold">Mode Lokal</span>`}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function formatRp(n) {
+      const v = Math.round(Number(n) || 0);
+      return (v < 0 ? "-Rp " : "Rp ") + Math.abs(v).toLocaleString("id-ID");
+    }
+
+    function getMyPayrolls(emp) {
+      const list = Array.isArray(data.payrolls) ? data.payrolls : [];
+      const eid = String(emp.id || "").trim().toLowerCase();
+      const enik = String(emp.nik || "").trim().toLowerCase();
+      const ename = String(emp.name || "").trim().toLowerCase();
+      return list.filter(s => {
+        const sid = String(s.employeeId || "").trim().toLowerCase();
+        const snik = String(s.employeeNik || "").trim().toLowerCase();
+        const sname = String(s.employeeName || "").trim().toLowerCase();
+        return (eid && sid === eid) || (enik && snik === enik) || (ename && sname === ename);
+      });
+    }
+
+    function openSlipModal(slipId) {
+      const emp = getActiveEmp();
+      const s = getMyPayrolls(emp).find(x => x.id === slipId);
+      if (!s) return;
+      const borRows = (s.boronganItems || []).map(it => {
+        const q = Number(it.qty) || 0;
+        const r = Math.round(Number(it.rate) || 0);
+        return `<div class="flex justify-between gap-2 text-[11px] text-slate-600">
+          <span class="truncate">• ${escapeHtml(it.name || "Borongan")}${it.hp ? " (" + escapeHtml(it.hp) + ")" : ""} ×${q}</span>
+          <span class="font-semibold tabular-nums shrink-0">${formatRp(q * r)}</span>
+        </div>`;
+      }).join("");
+      document.getElementById("photoModalTitle").textContent = "Slip Gaji — " + (s.periodLabel || s.period);
+      document.getElementById("photoModalBody").innerHTML = `
+        <div class="text-xs space-y-2 max-h-[68vh] overflow-y-auto pr-1">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+            <div class="font-black text-slate-900">${escapeHtml(s.employeeName || emp.name)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(s.employeeNik || emp.nik || "-")} • ${escapeHtml(s.employeeRole || emp.dept || "-")} • ${escapeHtml(s.date || "")}</div>
+          </div>
+          <div class="space-y-1.5 border-b border-slate-100 pb-2">
+            <div class="flex justify-between"><span>Gaji Pokok ${s.workDays ? "(" + s.workDays + " hr)" : ""}</span><span class="font-bold tabular-nums">${formatRp(s.baseTotal)}</span></div>
+            ${s.pocketMoney ? `<div class="flex justify-between"><span>Uang Makan / Saku</span><span class="font-bold tabular-nums">${formatRp(s.pocketMoney)}</span></div>` : ""}
+            ${s.allowance ? `<div class="flex justify-between"><span>Tunjangan</span><span class="font-bold tabular-nums">${formatRp(s.allowance)}</span></div>` : ""}
+            ${s.overtime ? `<div class="flex justify-between"><span>Lembur ${s.otHours ? "(" + s.otHours + " jam)" : ""}</span><span class="font-bold tabular-nums">${formatRp(s.overtime)}</span></div>` : ""}
+            ${s.adjAmount ? `<div class="flex justify-between"><span>Penyesuaian Jam</span><span class="font-bold tabular-nums">${formatRp(s.adjAmount)}</span></div>` : ""}
+            ${s.boronganTotal ? `<div class="flex justify-between pt-1"><span>Borongan</span><span class="font-bold tabular-nums">${formatRp(s.boronganTotal)}</span></div>${borRows}` : ""}
+          </div>
+          <div class="flex justify-between font-bold text-slate-700"><span>Total Penghasilan Kotor</span><span class="tabular-nums">${formatRp(s.grossPay)}</span></div>
+          ${s.deduction ? `<div class="flex justify-between text-rose-700 font-semibold"><span>Potongan / Kas Bon</span><span class="tabular-nums">-${formatRp(s.deduction)}</span></div>` : ""}
+          ${s.pph21 ? `<div class="flex justify-between text-rose-700 font-semibold"><span>PPh 21</span><span class="tabular-nums">-${formatRp(s.pph21)}</span></div>` : ""}
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex items-center justify-between mt-2">
+            <span class="font-black text-emerald-900">GAJI BERSIH</span>
+            <span class="text-base font-black text-emerald-700 tabular-nums">${formatRp(s.netPay)}</span>
+          </div>
+          <div class="text-[10px] text-center text-slate-400 pt-1">No. Slip: ${escapeHtml(s.id)} • Sumber: Sistem MJT ERP</div>
+        </div>
+      `;
+      document.getElementById("photoModal").classList.remove("hidden");
+    }
+
+    function renderSlipTab() {
+      const emp = getActiveEmp();
+      const slips = getMyPayrolls(emp);
+      return `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-black text-slate-900">Slip Gaji Saya</h2>
+              <p class="text-xs text-slate-500">${escapeHtml(emp.name)} • hanya slip milik Anda sendiri</p>
+            </div>
+            <button onclick="syncPullFromMjt(false)" class="px-3 py-1.5 rounded-xl btn-gold font-black text-xs font-bold cursor-pointer">Perbarui</button>
+          </div>
+          ${slips.length ? slips.map(s => `
+            <button type="button" onclick="openSlipModal('${escapeHtml(s.id)}')" class="w-full text-left bg-white rounded-2xl border border-slate-200 hover:border-[#d4af37] p-4 shadow-sm transition cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-sm font-black text-slate-900 truncate">${escapeHtml(s.periodLabel || s.period || "Periode")}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(s.date || "-")} • ${escapeHtml(s.id)}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[10px] text-slate-400 font-bold">Gaji Bersih</div>
+                  <div class="text-sm font-black text-emerald-700 tabular-nums">${formatRp(s.netPay)}</div>
+                </div>
+              </div>
+              <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                <span>Pokok ${formatRp(s.baseTotal)}${s.boronganTotal ? " • Borongan " + formatRp(s.boronganTotal) : ""}</span>
+                <span class="font-bold text-[#9b7300]">Rincian →</span>
+              </div>
+            </button>`).join("")
+          : `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400 space-y-2">
+              <div>Belum ada slip gaji yang ditemukan untuk <b>${escapeHtml(emp.name)}</b>.</div>
+              <button onclick="syncPullFromMjt(false)" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Tarik Data Terbaru dari MJT ERP</button>
+            </div>`}
+        </div>`;
+    }
+
+    function renderRiwayatTab() {
+      const emp = getActiveEmp();
+      const list = data.logs.filter(l => l.empId === emp.id).slice(0, 50);
+      return `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-black text-slate-900">Riwayat Absensi</h2>
+              <p class="text-xs text-slate-500">${escapeHtml(emp.name)} • ${list.length} catatan terakhir</p>
+            </div>
+            <button onclick="syncPendingLogs()" class="px-3 py-1.5 rounded-xl btn-gold font-black text-xs font-bold cursor-pointer">Sinkron</button>
+          </div>
+          ${list.length ? list.map(l => `
+            <div class="bg-white rounded-2xl border border-slate-100 p-3.5 shadow-sm flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${l.kind === "IN" ? "bg-sky-100 text-sky-800" : "bg-emerald-100 text-emerald-800"}">${l.kind === "IN" ? "MASUK" : "PULANG"}</span>
+                  <span class="text-xs font-black tabular-nums">${escapeHtml(l.time)}</span>
+                  <span class="text-[10px] font-bold ${l.synced ? "text-emerald-600" : "text-amber-600"}">${l.synced ? "● Cloud" : "○ Lokal"}</span>
+                </div>
+                <div class="text-[11px] font-semibold text-slate-700 mt-1 truncate">${escapeHtml(l.date)} • ${escapeHtml(l.workMode)}</div>
+                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(l.location)}</div>
+              </div>
+              <button onclick="openPhotoModal('${l.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold shrink-0 cursor-pointer">Bukti</button>
+            </div>`).join("")
+          : `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400">Belum ada riwayat absensi.</div>`}
+        </div>`;
+    }
+
+    function renderAdminTab() {
+      if (!adminUnlocked) {
+        return `
+          <form onsubmit="unlockAdmin(event)" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-3 mt-6">
+            <h2 class="text-base font-black text-slate-900">Panel Admin &amp; Sinkron MJT</h2>
+            <p class="text-xs text-slate-500">Masukkan PIN Admin untuk mengatur koneksi Supabase dan pengaturan aplikasi.</p>
+            <input name="pin" type="password" placeholder="PIN Admin" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold" />
+            <button type="submit" class="w-full py-3 rounded-xl btn-gold font-black text-xs font-black cursor-pointer">Buka Admin</button>
+          </form>`;
+      }
+      const pending = data.logs.filter(l => !l.synced).length;
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-black text-slate-900">Admin &amp; Koneksi MJT ERP</h2>
+            <button onclick="adminUnlocked=false;renderApp()" class="text-xs font-bold text-rose-600 cursor-pointer">Kunci</button>
+          </div>
+                    <div class="silver-card rounded-2xl p-4 flex items-center gap-3 text-xs">
+            ${logoImgHtml("w-14 h-14")}
+            <div class="flex-1 min-w-0">
+              <div class="font-black text-slate-800">Logo Aplikasi (Bulat Emas)</div>
+              <div class="text-[10px] text-slate-500">Tampil di layar login &amp; header aplikasi.</div>
+              <div class="flex gap-2 mt-2">
+                <label class="px-3 py-1.5 rounded-xl btn-gold text-[11px] font-black cursor-pointer">
+                  Upload Logo
+                  <input type="file" accept="image/*" onchange="uploadAppLogo(event)" class="hidden" />
+                </label>
+                ${cfg.logoDataUrl ? `<button type="button" onclick="removeAppLogo()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold cursor-pointer">Reset</button>` : ""}
+              </div>
+            </div>
+          </div>
+          <form onsubmit="saveAdminCfg(event)" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3 text-xs">
+            <div class="font-black text-slate-800">Sinkronisasi Supabase (Tabel <code class="bg-slate-100 px-1 rounded">mjt_app_state</code>)</div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">Supabase Project URL</label>
+              <input name="supabaseUrl" value="${escapeHtml(cfg.supabaseUrl)}" placeholder="https://xxxxx.supabase.co" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-[11px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">Supabase Anon Key</label>
+              <textarea name="supabaseAnonKey" rows="2" placeholder="eyJhbGci..." class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-[11px]">${escapeHtml(cfg.supabaseAnonKey)}</textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Jam Masuk</label><input name="scheduleIn" type="time" value="${escapeHtml(cfg.scheduleIn)}" class="w-full rounded-xl border border-slate-300 px-2.5 py-2" /></div>
+              <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Jam Pulang</label><input name="scheduleOut" type="time" value="${escapeHtml(cfg.scheduleOut)}" class="w-full rounded-xl border border-slate-300 px-2.5 py-2" /></div>
+            </div>
+            <label class="flex items-center gap-2 font-semibold"><input name="requireSelfie" type="checkbox" ${cfg.requireSelfie ? "checked" : ""} /> Wajib foto selfie saat absen</label>
+            <div><label class="block text-[10px] font-bold text-slate-500 mb-1">Ganti PIN Admin (kosong=tetap)</label><input name="adminPin" type="password" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+            <button type="submit" class="w-full py-2.5 rounded-xl btn-gold font-black font-black cursor-pointer">Simpan &amp; Sinkron Sekarang</button>
+            <div class="text-[11px] text-slate-500">Status: <b>${escapeHtml(syncStatus.msg || (cfg.supabaseUrl ? "Siap sinkron" : "Mode Lokal"))}</b> • Pending kirim: <b>${pending}</b></div>
+          </form>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="syncPullFromMjt(false)" class="py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-bold cursor-pointer">Tarik Daftar Karyawan</button>
+            <button onclick="syncPendingLogs()" class="py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold cursor-pointer">Kirim Absen (${pending})</button>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-black text-slate-800">Foto &amp; PIN Karyawan</div>
+              <button type="button" onclick="syncPushAllEmpPins()" class="px-2.5 py-1 rounded-lg btn-gold text-[10px] font-black cursor-pointer">Sinkron Semua</button>
+            </div>
+            <div class="text-[10px] text-slate-500">Upload foto resmi &amp; atur PIN tiap karyawan (otomatis tersinkron ke Supabase; karyawan tidak bisa mengganti foto sendiri).</div>
+            <div class="space-y-2 max-h-72 overflow-y-auto">
+              ${data.employees.map(e => `
+                <div class="flex items-center justify-between gap-2 border border-slate-100 rounded-xl p-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    ${empAvatarHtml(e, "w-9 h-9")}
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-800 truncate">${escapeHtml(e.name)}</div>
+                      <div class="text-[10px] text-slate-400">${escapeHtml(e.nik || "-")}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <label class="px-2 py-1 rounded-lg bg-amber-50 border border-[#d4af37]/60 text-[#8a6508] text-[10px] font-bold cursor-pointer">
+                      Foto
+                      <input type="file" accept="image/*" onchange="uploadEmpPhotoByAdmin('${escapeHtml(e.id)}', event)" class="hidden" />
+                    </label>
+                    ${(cfg.empPhotos && cfg.empPhotos[e.id]) ? `<button type="button" onclick="removeEmpPhotoByAdmin('${escapeHtml(e.id)}')" class="px-1.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-bold cursor-pointer" title="Hapus Foto">×</button>` : ""}
+                    <input type="password" value="${escapeHtml((cfg.empPins && cfg.empPins[e.id]) || "")}" placeholder="••••" onchange="saveEmpPinByAdmin('${escapeHtml(e.id)}', this.value)" class="w-16 text-center rounded-lg border border-slate-300 px-1.5 py-1 font-mono font-bold text-xs" />
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="text-[10px] text-slate-400">Hanya menulis ke <code>attendanceLogs</code>, <code>fieldAttendanceLogs</code>, <code>absenEmpPins</code>, <code>absenEmpPhotos</code> &amp; <code>absenLogoDataUrl</code> di row <code>MJT_MAIN</code>. Tidak menyentuh Jurnal, Neraca, Invoice, maupun Pajak.</div>
+        </div>`;
+    }
+
+    function renderProfilTab() {
+      const emp = getActiveEmp();
+      return `
+        <div class="space-y-4">
+          <div>
+            <h2 class="text-lg font-black text-slate-900">Profil Saya</h2>
+            <p class="text-xs text-slate-500">HP ini terkunci pada akun Anda sendiri.</p>
+          </div>
+          <div class="silver-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center gap-4">
+              ${empAvatarHtml(emp, "w-16 h-16")}
+              <div class="min-w-0">
+                <div class="text-base font-black text-slate-900 truncate">${escapeHtml(emp.name)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(emp.nik || "-")} • ${escapeHtml(emp.dept || "Karyawan")}</div>
+                <div class="inline-block mt-1 px-2 py-0.5 rounded-full bg-amber-50 border border-[#d4af37]/50 text-[#8a6508] text-[10px] font-bold">Sesi Aktif Terkunci</div>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+              Foto profil dikelola oleh Admin dan otomatis disinkronkan ke akun Anda.
+            </div>
+          </div>
+
+          <form onsubmit="changeOwnPin(event)" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5 text-xs">
+            <div class="font-black text-slate-800">Ubah PIN Pribadi</div>
+            <input name="oldPin" type="password" required placeholder="Masukkan PIN Lama" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            <input name="newPin" type="password" required minlength="4" placeholder="PIN Baru (min. 4 karakter)" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold cursor-pointer">Simpan PIN Baru</button>
+          </form>
+
+          <button onclick="logoutEmp()" class="w-full py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-black cursor-pointer">Keluar / Ganti Akun</button>
+        </div>`;
+    }
+
+    function renderBottomNav() {
+      const items = [
+        { id: "absen", icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>', label: "Absensi" },
+        { id: "riwayat", icon: "📅", label: "Riwayat" },
+        { id: "slip", icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>', label: "Slip Gaji" },
+        { id: "admin", icon: "👥", label: "Admin" },
+        { id: "profil", icon: "👤", label: "Profil" },
+      ];
+      document.getElementById("bottomNav").innerHTML = items.map(it => `
+        <button onclick="activeTab='${it.id}';renderApp()" class="flex flex-col items-center justify-center gap-0.5 cursor-pointer ${activeTab === it.id ? "text-[#e5c158] font-black" : "text-slate-400 font-semibold"}">
+          <span class="text-lg leading-none">${it.icon}</span>
+          <span class="text-[10px]">${it.label}</span>
+        </button>`).join("");
+    }
+
+    function renderApp() {
+      const root = document.getElementById("appRoot");
+      const navEl = document.querySelector("nav");
+      if (!loggedInEmpId && !adminUnlocked) {
+        if (navEl) navEl.classList.add("hidden");
+        root.innerHTML = renderLoginGate();
+        return;
+      }
+      if (navEl) navEl.classList.remove("hidden");
+      if (!loggedInEmpId && adminUnlocked) {
+        root.innerHTML = renderAdminTab();
+        renderBottomNav();
+        return;
+      }
+      if (activeTab === "absen") root.innerHTML = renderAbsenTab();
+      else if (activeTab === "riwayat") root.innerHTML = renderRiwayatTab();
+      else if (activeTab === "slip") root.innerHTML = renderSlipTab();
+      else if (activeTab === "admin") root.innerHTML = renderAdminTab();
+      else root.innerHTML = renderProfilTab();
+      renderBottomNav();
+    }
+
+    if (clockTimer) clearInterval(clockTimer);
+    clockTimer = setInterval(() => {
+      const el = document.getElementById("liveClock");
+      if (el) el.textContent = nowHMS();
+    }, 1000);
+
+    try {
+      if ("serviceWorker" in navigator && location.origin && location.origin !== "null" && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        window.addEventListener("load", () => { try { navigator.serviceWorker.register("./sw.js").catch(() => {}); } catch (e) {} });
+      }
+    } catch (e) {}
+
+    renderApp();
+    if (cfg.supabaseUrl && cfg.supabaseAnonKey) syncPullFromMjt(true);
+  </script>
+</body>
+</html>
