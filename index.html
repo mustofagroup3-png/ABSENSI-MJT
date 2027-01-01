@@ -1095,8 +1095,8 @@
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-lg font-black text-slate-900">Slip Gaji Saya</h2>
-              <p class="text-xs text-slate-500">${escapeHtml(emp.name)} • hanya slip milik Anda sendiri</p>
+              <h2 class="text-lg font-black text-[#f5dc82] tracking-wide">Slip Gaji Saya</h2>
+              <p class="text-xs text-slate-300">${escapeHtml(emp.name)} • hanya slip milik Anda sendiri</p>
             </div>
             <button onclick="syncPullFromMjt(false)" class="px-3 py-1.5 rounded-xl btn-gold font-black text-xs font-bold cursor-pointer">Perbarui</button>
           </div>
@@ -1131,8 +1131,8 @@
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-lg font-black text-slate-900">Riwayat Absensi</h2>
-              <p class="text-xs text-slate-500">${escapeHtml(emp.name)} • ${list.length} catatan terakhir</p>
+              <h2 class="text-lg font-black text-[#f5dc82] tracking-wide">Riwayat Absensi</h2>
+              <p class="text-xs text-slate-300">${escapeHtml(emp.name)} • ${list.length} catatan terakhir</p>
             </div>
             <button onclick="syncPendingLogs()" class="px-3 py-1.5 rounded-xl btn-gold font-black text-xs font-bold cursor-pointer">Sinkron</button>
           </div>
@@ -1167,8 +1167,8 @@
       return `
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="text-lg font-black text-slate-900">Admin &amp; Koneksi MJT ERP</h2>
-            <button onclick="adminUnlocked=false;renderApp()" class="text-xs font-bold text-rose-600 cursor-pointer">Kunci</button>
+            <h2 class="text-lg font-black text-[#f5dc82] tracking-wide">Admin &amp; Koneksi MJT ERP</h2>
+            <button onclick="adminUnlocked=false;renderApp()" class="text-xs font-bold text-rose-300 hover:text-rose-200 cursor-pointer px-2.5 py-1 rounded-lg border border-rose-400/40 bg-rose-950/40">Kunci</button>
           </div>
                     <div class="silver-card rounded-2xl p-4 flex items-center gap-3 text-xs">
             ${logoImgHtml("w-14 h-14")}
@@ -1234,7 +1234,7 @@
                 </div>`).join("")}
             </div>
           </div>
-          <div class="text-[10px] text-slate-400">Hanya menulis ke <code>attendanceLogs</code>, <code>fieldAttendanceLogs</code>, <code>absenEmpPins</code>, <code>absenEmpPhotos</code> &amp; <code>absenLogoDataUrl</code> di row <code>MJT_MAIN</code>. Tidak menyentuh Jurnal, Neraca, Invoice, maupun Pajak.</div>
+          <div class="text-[10px] text-slate-300">Hanya menulis ke <code>attendanceLogs</code>, <code>fieldAttendanceLogs</code>, <code>absenEmpPins</code>, <code>absenEmpPhotos</code> &amp; <code>absenLogoDataUrl</code> di row <code>MJT_MAIN</code>. Tidak menyentuh Jurnal, Neraca, Invoice, maupun Pajak.</div>
         </div>`;
     }
 
@@ -1243,8 +1243,8 @@
       return `
         <div class="space-y-4">
           <div>
-            <h2 class="text-lg font-black text-slate-900">Profil Saya</h2>
-            <p class="text-xs text-slate-500">HP ini terkunci pada akun Anda sendiri.</p>
+            <h2 class="text-lg font-black text-[#f5dc82] tracking-wide">Profil Saya</h2>
+            <p class="text-xs text-slate-300">HP ini terkunci pada akun Anda sendiri.</p>
           </div>
           <div class="silver-card rounded-3xl p-5 space-y-4">
             <div class="flex items-center gap-4">
